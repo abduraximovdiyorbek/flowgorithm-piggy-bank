@@ -4,9 +4,9 @@
         <attribute name="name" value="flowgorithm-piggy-bank"/>
         <attribute name="authors" value="Abdurahimov-Diyorbek"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-14 04:07:22 "/>
+        <attribute name="saved" value="2026-12-18 03:25:40 "/>
         <attribute name="created" value="QWJkdXJhaGltb3YtRGl5b3JiZWs7UEMtMTQ7MjAyNi0xMi0xNDsiMDM6MzE6MDMgIjszNDg0"/>
-        <attribute name="edited" value="QWJkdXJhaGltb3YtRGl5b3JiZWs7UEMtMTQ7MjAyNi0xMi0xNDsiMDQ6MDc6MjIgIjsyOzM1OTg="/>
+        <attribute name="edited" value="QWJkdXJhaGltb3YtRGl5b3JiZWs7UEMtMTQ7MjAyNi0xMi0xODsiMDM6MjU6NDAgIjs1OzM2MDQ="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -32,12 +32,29 @@
             </while>
             <if expression="saved &gt;= goal">
                 <then>
-                    <output expression="&quot;&#1062;&#1077;&#1083;&#1100; &#1091;&#1078;&#1077; &#1076;&#1086;&#1089;&#1090;&#1080;&#1075;&#1085;&#1091;&#1090;&#1072;&quot;" newline="True"/>
+                    <output expression="&quot;&#1062;&#1077;&#1083;&#1100; &#1076;&#1086;&#1089;&#1090;&#1080;&#1075;&#1085;&#1091;&#1090;&#1072; &#1079;&#1072;&quot;&amp; month &amp;&quot;&#1084;&#1077;&#1089;, &#1074; &#1082;&#1086;&#1087;&#1080;&#1083;&#1082;&#1077;&quot; &amp; saved" newline="True"/>
                 </then>
                 <else>
-                    <assign variable="month" expression="1"/>
-                    <assign variable="saved" expression="saved + payment"/>
-                    <output expression="&quot;&#1052;&#1077;&#1089;&#1103;&#1094; &quot; &amp; month &amp; &quot; :&quot; &amp; saved" newline="True"/>
+                    <assign variable="month" expression="0"/>
+                    <while expression="saved &lt; goal and month &lt; 60">
+                        <assign variable="month" expression="month+1"/>
+                        <assign variable="saved" expression="saved + payment"/>
+                        <if expression="month % 3 == 0">
+                            <then>
+                                <assign variable="saved" expression="saved + 10000"/>
+                                <output expression="&quot;&#1052;&#1077;&#1089;&#1103;&#1094; &quot; &amp; month &amp; &quot; :&quot; &amp; saved" newline="True"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </while>
+                    <if expression="saved &gt;= goal">
+                        <then>
+                            <output expression="&quot;&#1062;&#1077;&#1083;&#1100; &#1076;&#1086;&#1089;&#1090;&#1080;&#1075;&#1085;&#1091;&#1090;&#1072; &#1079;&#1072;&quot;&amp; month &amp;&quot;&#1084;&#1077;&#1089;, &#1074; &#1082;&#1086;&#1087;&#1080;&#1083;&#1082;&#1077;&quot; &amp; saved" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;&#1047;&#1072; 5 &#1083;&#1077;&#1090; &#1085;&#1077; &#1085;&#1072;&#1082;&#1086;&#1087;&#1080;&#1090;&#1100;&quot;" newline="True"/>
+                        </else>
+                    </if>
                 </else>
             </if>
         </body>
