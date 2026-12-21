@@ -4,9 +4,9 @@
         <attribute name="name" value="flowgorithm-piggy-bank"/>
         <attribute name="authors" value="Abdurahimov-Diyorbek"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-21 03:27:02 "/>
+        <attribute name="saved" value="2026-12-21 03:47:45 "/>
         <attribute name="created" value="QWJkdXJhaGltb3YtRGl5b3JiZWs7UEMtMTQ7MjAyNi0xMi0xNDsiMDM6MzE6MDMgIjszNDg0"/>
-        <attribute name="edited" value="QWJkdXJhaGltb3YtRGl5b3JiZWs7UEMtMTQ7MjAyNi0xMi0yMTsiMDM6Mjc6MDIgIjs3OzM2MDA="/>
+        <attribute name="edited" value="QWJkdXJhaGltb3YtRGl5b3JiZWs7UEMtMTQ7MjAyNi0xMi0yMTsiMDM6NDc6NDUgIjs4OzM2MTA="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -42,7 +42,7 @@
                             </then>
                             <else/>
                         </if>
-                        <output expression="&quot;&#1052;&#1077;&#1089;&#1103;&#1094; &quot; &amp; month &amp; &quot; :&quot; &amp; saved" newline="True"/>
+                        <output expression="&quot;&#1052;&#1077;&#1089;&#1103;&#1094; &quot; &amp; month &amp; &quot;: &quot; &amp; saved" newline="True"/>
                     </while>
                     <if expression="saved &gt;= goal">
                         <then>
